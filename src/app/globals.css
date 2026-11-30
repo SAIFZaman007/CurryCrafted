@@ -494,6 +494,13 @@
     background: linear-gradient(180deg, rgba(10, 26, 17, 0.76) 0%, rgba(10, 26, 17, 0.62) 50%, rgba(10, 26, 17, 0.84) 100%);
   }
 }
+/* "Scene" heroes: below lg the photo is a band above the copy (see PageHero), so it only needs a soft edge; from lg up the
+   copy sits on the dark left, as with the other photo heroes. */
+@media (max-width: 1023px) {
+  .page-hero-scrim--scene {
+    background: linear-gradient(180deg, rgba(10, 26, 17, 0.3) 0%, rgba(10, 26, 17, 0) 12rem);
+  }
+}
 
 /* The long home-hero subtitle shrinks with the screen so it sits tidily on phones; tablet and up use the normal eyebrow. */
 @media (max-width: 639px) {

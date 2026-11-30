@@ -16,7 +16,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <PageHero
-        image={{ src: "/images/hero-shop.jpg", position: "72% 55%" }}
+        image={{ src: "/images/hero-shop.jpg", position: "10% 50%", mobilePosition: "100% 50%", scene: true }}
         crumbs={[{ label: "Home", href: "/" }, { label: "Shop" }]}
         eyebrow="The full menu"
         title={

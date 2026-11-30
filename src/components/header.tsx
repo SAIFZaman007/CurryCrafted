@@ -160,7 +160,7 @@ function MobileNav({ onClose, pathname }: { onClose: () => void; pathname: strin
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (
                 <li key={item.href} className="fade-up border-b border-cream/10" style={{ ["--i" as string]: i * 0.4 - 2 }}>
-                  <Link href={item.href} onClick={onClose} aria-current={active ? "page" : undefined} className={cx("display flex items-center justify-between py-3 text-[1.6rem] leading-tight sm:py-4 sm:text-3xl", active ? "text-gold" : "text-cream")}>
+                  <Link href={item.href} onClick={onClose} aria-current={active ? "page" : undefined} className={cx("display flex items-center justify-between py-2.5 text-[1.4rem] leading-tight sm:py-4 sm:text-3xl", active ? "text-gold" : "text-cream")}>
                     {item.label}
                     <Icon name="arrow-right" className="h-5 w-5 opacity-60" />
                   </Link>
@@ -382,7 +382,7 @@ export function Header() {
             )}
           </button>
           <button type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-expanded={menuOpen} className="grid h-11 w-11 place-items-center rounded-btn text-cream hover:bg-cream/10 lg:hidden">
-            <Icon name="menu" />
+            <Icon name="menu" className="h-[1.125rem] w-[1.125rem]" />
           </button>
         </div>
       </div>

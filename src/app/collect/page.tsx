@@ -31,7 +31,7 @@ export default async function CollectPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHero
-        image={{ src: "/images/hero-collect.jpg", position: "60% 60%" }}
+        image={{ src: "/images/hero-collect.jpg", position: "20% 60%", mobilePosition: "85% 60%", scene: true }}
         crumbs={[{ label: "Home", href: "/" }, { label: "Click & Collect" }]}
         eyebrow="Order online. Collect in person."
         title={

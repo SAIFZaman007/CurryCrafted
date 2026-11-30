@@ -292,21 +292,46 @@ export function PageHero({
   intro?: ReactNode;
   crumbs?: { label: string; href?: string }[];
   /** Optional decorative background photo. `position` is the CSS object-position that keeps the subject in frame. */
-  image?: { src: string; position?: string; /** "right" keeps the photo to the right 70% on wider screens so a centred subject clears the headline */ side?: "right" };
+  image?: {
+    src: string;
+    position?: string;
+    /** object-position below the `lg` breakpoint, where `scene` heroes crop differently */
+    mobilePosition?: string;
+    /** "right" keeps the photo to the right 70% on wider screens so a centred subject clears the headline */
+    side?: "right";
+    /** A self-contained scene (the subject sits on one side): below `lg` it becomes a band above the copy instead of a backdrop, and on `lg`+ the intro stays clear of the subject. */
+    scene?: boolean;
+  };
   children?: ReactNode;
 }) {
+  const scene = image?.scene;
   return (
-    <section className={cx("on-dark relative isolate overflow-hidden bg-forest text-cream", image && "flex items-center md:min-h-[30rem] xl:min-h-[34rem]")}>
+    <section className={cx("on-dark relative isolate overflow-hidden bg-forest text-cream", image && "flex items-center", image && (scene ? "lg:min-h-[30rem] xl:min-h-[34rem]" : "md:min-h-[30rem] xl:min-h-[34rem]"))}>
       {image && (
         <>
-          <div className={cx("absolute inset-y-0 right-0 -z-10 w-full", image.side === "right" && "md:w-[72%] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0,#000_32%)] md:[mask-image:linear-gradient(90deg,transparent_0,#000_32%)]")}>
-            <Image src={image.src} alt="" fill priority sizes="100vw" quality={75} className="object-cover" style={{ objectPosition: image.position ?? "50% 50%" }} />
+          <div
+            className={cx(
+              "absolute right-0 -z-10 w-full",
+              scene ? "top-0 h-72 sm:h-80 lg:inset-y-0 lg:h-auto [-webkit-mask-image:linear-gradient(180deg,#000_62%,transparent_100%)] [mask-image:linear-gradient(180deg,#000_62%,transparent_100%)] lg:[-webkit-mask-image:none] lg:[mask-image:none]" : "inset-y-0",
+              image.side === "right" && "md:w-[72%] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0,#000_32%)] md:[mask-image:linear-gradient(90deg,transparent_0,#000_32%)]",
+            )}
+          >
+            <Image
+              src={image.src}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              quality={75}
+              className="object-cover [object-position:var(--pos-m)] md:[object-position:var(--pos-d)]"
+              style={{ ["--pos-d" as string]: image.position ?? "50% 50%", ["--pos-m" as string]: image.mobilePosition ?? image.position ?? "50% 50%" }}
+            />
           </div>
-          <div className="page-hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
+          <div className={cx("page-hero-scrim absolute inset-0 -z-10", scene && "page-hero-scrim--scene")} aria-hidden="true" />
         </>
       )}
       <div className={cx("grain absolute inset-0", image ? "opacity-30" : "opacity-60")} aria-hidden="true" />
-      <div className={cx("container-x relative w-full py-14 md:py-20", image && "[text-shadow:0_2px_20px_rgba(8,20,13,0.75)]")}>
+      <div className={cx("container-x relative w-full", scene ? "pb-14 pt-[15.5rem] sm:pt-64 lg:py-20" : "py-14 md:py-20", image && "[text-shadow:0_2px_20px_rgba(8,20,13,0.75)]")}>
         {crumbs && <Breadcrumbs items={crumbs} tone="light" />}
         {eyebrow && (
           <Eyebrow tone="light" className="mt-8">
@@ -314,7 +339,7 @@ export function PageHero({
           </Eyebrow>
         )}
         <h1 className="display mt-4 max-w-4xl text-[clamp(2.4rem,6vw,4.5rem)] text-cream">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-base leading-relaxed text-cream/80 md:text-lg">{intro}</p>}
+        {intro && <p className={cx("mt-5 max-w-2xl text-base leading-relaxed text-cream/80 md:text-lg", scene && "lg:max-w-[min(34rem,46%)]")}>{intro}</p>}
         {children}
       </div>
     </section>
