@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { LogoLink } from "./client-ui";
 import { Icon, Logo, cx } from "./ui";
 
 const COLUMNS = [
@@ -152,9 +153,9 @@ export function Footer() {
       <div className="container-x relative pb-8 pt-16 md:pb-10 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" aria-label="Curry Crafted home" className="inline-block">
+            <LogoLink className="inline-block">
               <Logo stacked />
-            </Link>
+            </LogoLink>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/75">
               Handcrafted chilled meals and frozen favourites, cooked in small batches and delivered to your door. Order ahead, choose your day, and enjoy real flavour whenever you&apos;re ready.
             </p>

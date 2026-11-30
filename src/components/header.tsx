@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CATEGORIES, formatPrice, type Range } from "@/lib/types";
-import { useDialog } from "./client-ui";
+import { LogoLink, useDialog } from "./client-ui";
 import { useStore } from "./store";
 import { Icon, Logo, RangeBadge, btn, cx } from "./ui";
 
@@ -147,7 +147,9 @@ function MobileNav({ onClose, pathname }: { onClose: () => void; pathname: strin
       <div className="fade-in absolute inset-0 bg-black/60" onClick={onClose} aria-hidden="true" />
       <div ref={ref} role="dialog" aria-modal="true" aria-label="Menu" className="on-dark toast absolute inset-y-0 right-0 flex w-full max-w-sm flex-col overflow-y-auto bg-forest text-cream">
         <div className="flex items-center justify-between px-5 py-4">
-          <Logo compact />
+          <LogoLink onNavigate={onClose}>
+            <Logo compact />
+          </LogoLink>
           <button type="button" onClick={onClose} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-btn hover:bg-cream/10">
             <Icon name="close" />
           </button>
@@ -246,9 +248,9 @@ export function Header() {
     return (
       <header className="on-dark sticky top-0 z-40 bg-forest text-cream">
         <div className="container-x flex h-16 items-center justify-between">
-          <Link href="/" aria-label="Curry Crafted home">
+          <LogoLink>
             <Logo compact />
-          </Link>
+          </LogoLink>
           <p className="hidden items-center gap-2 text-sm font-medium text-cream/80 sm:flex">
             <Icon name="lock" className="h-4 w-4 text-gold" /> Secure checkout
           </p>
@@ -276,9 +278,9 @@ export function Header() {
       </div>
 
       <div className={cx("container-x flex items-center justify-between gap-3 transition-[height] lg:gap-6 duration-500 ease-[var(--ease-expo)]", compact ? "h-16" : "h-20")}>
-        <Link href="/" aria-label="Curry Crafted home" className="min-w-0">
+        <LogoLink className="min-w-0">
           <Logo compact={compact} />
-        </Link>
+        </LogoLink>
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">

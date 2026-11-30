@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 
 function Hero() {
   return (
-    <section className="on-dark relative overflow-hidden bg-forest text-cream">
+    <section id="hero" className="on-dark relative overflow-hidden bg-forest text-cream">
       <HeroMedia />
 
       <div className="container-x relative grid items-center gap-2 pb-28 pt-[calc(min(78vw,34rem)*0.82)] lg:min-h-[calc(100svh-7.5rem)] lg:pb-40 lg:pt-16 lg:grid-cols-12 lg:gap-6">
