@@ -237,7 +237,7 @@ export function Breadcrumbs({ items, tone = "dark" }: { items: { label: string; 
           <li key={item.label} className="flex items-center gap-1.5">
             {i > 0 && <Icon name="chevron-right" className="h-3 w-3 opacity-60" />}
             {item.href ? (
-              <Link href={item.href} className={cx("underline-offset-4 transition-colors hover:underline", link)}>
+              <Link href={item.href} className={cx("-my-2.5 inline-flex items-center py-2.5 underline-offset-4 transition-colors hover:underline", link)}>
                 {item.label}
               </Link>
             ) : (
@@ -284,18 +284,29 @@ export function PageHero({
   title,
   intro,
   crumbs,
+  image,
   children,
 }: {
   eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
   crumbs?: { label: string; href?: string }[];
+  /** Optional decorative background photo. `position` is the CSS object-position that keeps the subject in frame. */
+  image?: { src: string; position?: string; /** "right" keeps the photo to the right 70% on wider screens so a centred subject clears the headline */ side?: "right" };
   children?: ReactNode;
 }) {
   return (
-    <section className="on-dark relative overflow-hidden bg-forest text-cream">
-      <div className="grain absolute inset-0 opacity-60" aria-hidden="true" />
-      <div className="container-x relative py-14 md:py-20">
+    <section className="on-dark relative isolate overflow-hidden bg-forest text-cream">
+      {image && (
+        <>
+          <div className={cx("absolute inset-y-0 right-0 -z-10 w-full", image.side === "right" && "md:w-[72%] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0,#000_32%)] md:[mask-image:linear-gradient(90deg,transparent_0,#000_32%)]")}>
+            <Image src={image.src} alt="" fill priority sizes="100vw" quality={75} className="object-cover" style={{ objectPosition: image.position ?? "50% 50%" }} />
+          </div>
+          <div className="page-hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
+        </>
+      )}
+      <div className={cx("grain absolute inset-0", image ? "opacity-30" : "opacity-60")} aria-hidden="true" />
+      <div className={cx("container-x relative py-14 md:py-20", image && "[text-shadow:0_2px_20px_rgba(8,20,13,0.75)]")}>
         {crumbs && <Breadcrumbs items={crumbs} tone="light" />}
         {eyebrow && (
           <Eyebrow tone="light" className="mt-8">

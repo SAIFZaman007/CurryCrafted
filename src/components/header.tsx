@@ -251,7 +251,7 @@ export function Header() {
           <p className="hidden items-center gap-2 text-sm font-medium text-cream/80 sm:flex">
             <Icon name="lock" className="h-4 w-4 text-gold" /> Secure checkout
           </p>
-          <Link href="/basket" className="text-sm font-semibold text-gold underline-offset-4 hover:underline">
+          <Link href="/basket" className="-mr-2 inline-flex min-h-11 items-center px-2 text-sm font-semibold text-gold underline-offset-4 hover:underline">
             Back to basket
           </Link>
         </div>
@@ -267,7 +267,7 @@ export function Header() {
           <p className="truncate">
             <span className="text-gold">Chilled</span> to selected postcodes <span className="mx-1.5 text-cream/30">·</span> <span className="text-gold">Frozen</span> delivered UK-wide
           </p>
-          <button type="button" onClick={() => requestPostcode()} tabIndex={compact ? -1 : 0} className="flex flex-none items-center gap-1.5 font-semibold text-cream underline-offset-4 hover:text-gold hover:underline">
+          <button type="button" onClick={() => requestPostcode()} tabIndex={compact ? -1 : 0} className="flex h-full flex-none items-center gap-1.5 font-semibold text-cream underline-offset-4 hover:text-gold hover:underline">
             <Icon name="pin" className="h-3.5 w-3.5 text-gold" />
             {postcode ? `Delivering to ${postcode.postcode}` : "Check your postcode"}
           </button>

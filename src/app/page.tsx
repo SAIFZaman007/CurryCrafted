@@ -21,20 +21,20 @@ function Hero() {
     <section className="on-dark relative overflow-hidden bg-forest text-cream">
       <HeroMedia />
 
-      <div className="container-x relative grid items-center min-h-[calc(100svh-7.5rem)] gap-2 pb-[27rem] pt-14 md:pb-[30rem] lg:pb-40 lg:grid-cols-12 lg:gap-6 lg:pt-16">
+      <div className="container-x relative grid items-center gap-2 pb-28 pt-[calc(min(78vw,34rem)*0.82)] lg:min-h-[calc(100svh-7.5rem)] lg:pb-40 lg:pt-16 lg:grid-cols-12 lg:gap-6">
         <div className="relative z-10 lg:col-span-6">
           <div className="fade-up" style={{ "--i": -2 } as CSSProperties}>
-            <Eyebrow tone="light">Chilled &amp; frozen, made to order ahead</Eyebrow>
+            <Eyebrow tone="light" className="eyebrow-fit">Chilled &amp; frozen, made to order ahead</Eyebrow>
           </div>
-          <h1 className="display mt-6 text-[clamp(3rem,8.2vw,6.6rem)] leading-[0.96] text-cream">
+          <h1 className="display mt-5 text-[clamp(2.75rem,8.2vw,6.6rem)] leading-[0.96] text-cream">
             <span className="hero-line" style={{ "--i": 0 } as CSSProperties}>
               <span>Real Flavour.</span>
             </span>
             <span className="hero-line" style={{ "--i": 1 } as CSSProperties}>
-              <span className="italic text-gold-metal pr-[0.12em]">Ready When</span>
+              <span className="italic text-gold-metal">Ready When</span>
             </span>
             <span className="hero-line" style={{ "--i": 2 } as CSSProperties}>
-              <span className="italic text-gold-metal pr-[0.12em]">You Are.</span>
+              <span className="italic text-gold-metal">You Are.</span>
             </span>
           </h1>
           <p className="fade-up mt-7 max-w-xl text-base leading-relaxed text-cream/85 md:text-lg" style={{ "--i": 4 } as CSSProperties}>
@@ -42,11 +42,12 @@ function Hero() {
           </p>
           <div className="fade-up mt-9 flex flex-col gap-3 sm:flex-row" style={{ "--i": 5 } as CSSProperties}>
             <Link href="/chilled" className={btn("gold", "lg", "group")}>
-              Explore Chilled Meals
+              Shop Chilled Meals
               <Icon name="arrow-right" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
-            <Link href="/frozen" className={btn("outline-light", "lg")}>
-              Discover Frozen Range
+            <Link href="/collect" className={btn("outline-light", "lg", "group")}>
+              <Icon name="bag" className="h-4 w-4" />
+              Click &amp; Collect
             </Link>
           </div>
           <ul className="fade-up mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-cream/15 pt-6 text-xs leading-snug text-cream/75 sm:text-sm" style={{ "--i": 7 } as CSSProperties}>
@@ -91,7 +92,7 @@ export default async function HomePage() {
       <Hero />
 
       {/* 2. Postcode checker */}
-      <section className="relative z-10 -mt-20 md:-mt-24" aria-labelledby="postcode-heading">
+      <section className="relative z-10 -mt-20 pb-16 md:-mt-24 md:pb-24" aria-labelledby="postcode-heading">
         <div className="container-x">
           <Reveal className="grid gap-8 rounded-[2rem] bg-white p-6 shadow-[var(--shadow-lift)] ring-1 ring-gold-muted/30 md:p-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
@@ -108,7 +109,37 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. Shop by collection */}
+      {/* 3. Build your meal (sits directly under the postcode checker, per the design) */}
+      <section className="on-dark relative overflow-hidden bg-forest py-20 text-cream md:py-28" aria-labelledby="bundles-heading">
+        <div className="grain absolute inset-0 opacity-60" aria-hidden="true" />
+        <div className="container-x relative">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <SectionHeading tone="light" eyebrow="Build your meal" title={<span id="bundles-heading">Make Every Meal a Little More Special.</span>} intro="Choose a bundle, pick the mains and sides you love, and save against buying them one by one. Your total updates as you build." />
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/bundles" className={btn("gold", "lg")}>
+                  Build Your Bundle
+                </Link>
+                <Link href="/bundles?range=frozen" className={btn("outline-light", "lg")}>
+                  See frozen bundles
+                </Link>
+              </div>
+            </Reveal>
+            <Reveal delay={120} className="relative aspect-[4/3] overflow-hidden rounded-[2rem] ring-1 ring-gold/30 lg:col-span-7">
+              <Image src="/images/bundle-thali.jpg" alt="A thali of butter chicken, lamb curry, dal, rice, naan, chutneys and a bottle of mango lassi" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" style={{ objectPosition: "50% 15%" }} />
+            </Reveal>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {homeBundles.map((b, i) => (
+              <Reveal key={b.id} delay={i * 100}>
+                <BundleCard bundle={b} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Shop by collection */}
       <section className="container-x py-20 md:py-28" aria-labelledby="collections-heading">
         <Reveal>
           <SectionHeading eyebrow="Shop by collection" title={<span id="collections-heading">One kitchen. Two ways to enjoy it.</span>} intro="The same recipes and the same care, prepared two ways: chilled for this week, or frozen for whenever you need them." />
@@ -145,7 +176,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. Featured signature dishes */}
+      {/* 5. Featured signature dishes */}
       <section className="bg-cream-dark/60 py-20 md:py-28" aria-labelledby="featured-heading">
         <div className="container-x">
           <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -154,39 +185,9 @@ export default async function HomePage() {
               View the full menu <Icon name="arrow-right" className="h-4 w-4" />
             </Link>
           </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {featured.map((p, i) => (
               <ProductCard key={p.id} product={p} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Build your meal */}
-      <section className="on-dark relative overflow-hidden bg-forest py-20 text-cream md:py-28" aria-labelledby="bundles-heading">
-        <div className="grain absolute inset-0 opacity-60" aria-hidden="true" />
-        <div className="container-x relative">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-5">
-              <SectionHeading tone="light" eyebrow="Build your meal" title={<span id="bundles-heading">Make Every Meal a Little More Special.</span>} intro="Choose a bundle, pick the mains and sides you love, and save against buying them one by one. Your total updates as you build." />
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/bundles" className={btn("gold", "lg")}>
-                  Build Your Bundle
-                </Link>
-                <Link href="/bundles?range=frozen" className={btn("outline-light", "lg")}>
-                  See frozen bundles
-                </Link>
-              </div>
-            </Reveal>
-            <Reveal delay={120} className="relative aspect-[3/2] overflow-hidden rounded-[2rem] ring-1 ring-gold/30 lg:col-span-7">
-              <Image src="/images/bundle-feast.jpg" alt="A table spread of curries, rice, naan and chutneys" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
-            </Reveal>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {homeBundles.map((b, i) => (
-              <Reveal key={b.id} delay={i * 100}>
-                <BundleCard bundle={b} />
-              </Reveal>
             ))}
           </div>
         </div>
@@ -343,7 +344,7 @@ export default async function HomePage() {
           <Reveal className="max-w-3xl">
             <Eyebrow tone="light">Order ahead</Eyebrow>
             <h2 id="cta-heading" className="display mt-5 text-[clamp(2.6rem,6.5vw,5.2rem)] text-cream">
-              Good Food Is Always <em className="text-gold-metal pr-[0.12em]">Worth Planning For.</em>
+              Good Food Is Always <em className="text-gold-metal">Worth Planning For.</em>
             </h2>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href="/shop" className={btn("gold", "lg")}>

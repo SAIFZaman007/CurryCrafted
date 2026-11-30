@@ -128,6 +128,7 @@ route("POST", "/api/cart/quote", (req) => {
       promoCode: text(b.promoCode, 40) || null,
       redeemPoints: whole(b.redeemPoints) ?? 0,
       userId: currentUser(req)?.id ?? null,
+      fulfilment: b.fulfilment,
     }),
   });
 });
@@ -350,7 +351,8 @@ route("POST", "/api/checkout", (req) => {
   const result = createOrder(body(req), currentUser(req));
   if (!result.ok) return fail(result.error, result.status, { fields: result.fields, quote: result.quote });
   const { postcode, ...data } = result;
-  return ok(data, [rememberOrder(req, result.reference), postcodeCookie(postcode)]);
+  // Collection orders have no delivery postcode, so the visitor's saved delivery postcode is left alone.
+  return ok(data, postcode ? [rememberOrder(req, result.reference), postcodeCookie(postcode)] : [rememberOrder(req, result.reference)]);
 });
 
 route("POST", "/api/checkout/pay", async (req) => {

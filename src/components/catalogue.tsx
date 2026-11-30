@@ -24,6 +24,7 @@ export function Catalogue({
   initialQuery = "",
   initialRange = "all",
   searchMode = false,
+  collect = false,
 }: {
   products: ProductDTO[];
   lockedRange?: Range;
@@ -31,6 +32,8 @@ export function Catalogue({
   initialQuery?: string;
   initialRange?: Range | "all";
   searchMode?: boolean;
+  /** Click & Collect catalogue: same menu, but no delivery postcode rules. */
+  collect?: boolean;
 }) {
   const { postcode } = useStore();
   const base = useMemo(() => (lockedRange ? products.filter((p) => p.range === lockedRange) : products), [products, lockedRange]);
@@ -88,7 +91,7 @@ export function Catalogue({
   };
 
   const shown = filtered.slice(0, visible);
-  const chilledBlocked = postcode && !postcode.chilled && (lockedRange === "chilled" || range === "chilled");
+  const chilledBlocked = !collect && postcode && !postcode.chilled && (lockedRange === "chilled" || range === "chilled");
 
   const check = "h-5 w-5 flex-none rounded border-forest/30 accent-[#0F2418]";
   const filterPanel = (
@@ -268,9 +271,9 @@ export function Catalogue({
             </div>
           ) : (
             <>
-              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                 {shown.map((p, i) => (
-                  <ProductCard key={p.id} product={p} index={i} priority={i < 3} />
+                  <ProductCard key={p.id} product={p} index={i} priority={i < 3} collect={collect} />
                 ))}
               </div>
               {visible < filtered.length && (

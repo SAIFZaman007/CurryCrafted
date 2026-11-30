@@ -1,5 +1,5 @@
 import { ApiError, apiRequest, getJson } from "./api";
-import type { AddressDTO } from "./types";
+import type { AddressDTO, Fulfilment } from "./types";
 
 export type OrderRow = {
   id: number;
@@ -24,6 +24,10 @@ export type OrderRow = {
   chilledDate: string | null;
   chilledSlotId: string | null;
   chilledSlotLabel: string | null;
+  fulfilment: Fulfilment;
+  collectionDate: string | null;
+  collectionSlotId: string | null;
+  collectionSlotLabel: string | null;
   frozenDispatchDate: string | null;
   frozenEstimate: string | null;
   createdAt: Date;
@@ -107,6 +111,8 @@ export async function getFrozenRestrictions(): Promise<FrozenRestriction[]> {
 export const ORDER_STATUS_LABELS: Record<string, string> = {
   pending_payment: "Awaiting payment",
   confirmed: "Confirmed",
+  ready: "Ready to collect",
+  collected: "Collected",
   preparing: "Being prepared",
   dispatched: "On its way",
   delivered: "Delivered",

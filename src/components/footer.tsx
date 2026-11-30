@@ -12,6 +12,7 @@ const COLUMNS = [
       { href: "/shop", label: "All products" },
       { href: "/chilled", label: "Chilled collection" },
       { href: "/frozen", label: "Frozen collection" },
+      { href: "/collect", label: "Click & Collect" },
       { href: "/bundles", label: "Meal bundles" },
       { href: "/search", label: "Search the menu" },
     ],
@@ -170,7 +171,7 @@ export function Footer() {
                 <ul className="mt-4 space-y-1">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href} className={cx("inline-block py-1.5 text-sm text-cream/80 underline-offset-4 transition-colors hover:text-gold hover:underline")}>
+                      <Link href={l.href} className={cx("inline-block py-2.5 text-sm text-cream/80 sm:py-1.5 underline-offset-4 transition-colors hover:text-gold hover:underline")}>
                         {l.label}
                       </Link>
                     </li>

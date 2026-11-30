@@ -15,11 +15,12 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <PageHero
+        image={{ src: "/images/hero-shop.jpg", position: "72% 55%" }}
         crumbs={[{ label: "Home", href: "/" }, { label: "Shop" }]}
         eyebrow="The full menu"
         title={
           <>
-            Shop <em className="text-gold-metal pr-[0.1em]">Every Dish.</em>
+            Shop <em className="text-gold-metal">Every Dish.</em>
           </>
         }
         intro="Curries, sides and accompaniments from our kitchen. Every dish is clearly marked Chilled or Frozen, because the two ranges are delivered differently."

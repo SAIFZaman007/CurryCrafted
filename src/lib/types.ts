@@ -2,6 +2,9 @@
 
 export type Range = "chilled" | "frozen";
 
+/** How an order reaches the customer: delivered to their door, or collected from the kitchen ("Click & Collect"). */
+export type Fulfilment = "delivery" | "collection";
+
 export const CATEGORIES = [
   { id: "chicken", label: "Chicken" },
   { id: "lamb", label: "Lamb" },
@@ -145,6 +148,7 @@ export type GroupSummary = {
 };
 
 export type Quote = {
+  fulfilment: Fulfilment;
   lines: QuoteLine[];
   chilled: GroupSummary | null;
   frozen: GroupSummary | null;
@@ -205,7 +209,20 @@ export type FrozenEstimateDTO = {
   estimateLabel: string;
   cutoffLabel: string;
 };
-export type ScheduleDTO = { chilled: ScheduleDateDTO[]; frozen: FrozenEstimateDTO };
+export type ScheduleDTO = { chilled: ScheduleDateDTO[]; frozen: FrozenEstimateDTO; collection: ScheduleDateDTO[] };
+
+/** Click & Collect: pick-up from the kitchen, with its own bookable days, time slots and lead time. */
+export type CollectionConfig = {
+  enabled: boolean;
+  minOrderPence: number;
+  /** Minimum notice, in hours, between ordering and the start of a collection slot. */
+  leadHours: number;
+  collectionWeekdays: number[]; // 0 = Sunday
+  slots: { id: string; label: string; startHour: number }[];
+  capacityPerSlot: number;
+  horizonDays: number;
+  location: { name: string; instructions: string };
+};
 
 export type StoreConfig = {
   delivery: {
@@ -220,6 +237,7 @@ export type StoreConfig = {
     cutoffDaysBefore: number;
     horizonDays: number;
   };
+  collection: CollectionConfig;
   frozenSchedule: { dispatchWeekdays: number[]; cutoffHour: number; transitDaysMin: number; transitDaysMax: number };
   rewards: {
     pointsPerPound: number;
