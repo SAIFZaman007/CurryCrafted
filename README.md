@@ -84,7 +84,7 @@ one by dropping a 1200x1200 JPEG with the same name into `public/images/products
 no code change.
 
 `PageHero` accepts an optional `image` (`{ src, position, side }`) for a photo behind the headline; the Shop and Meal Bundles
-pages use `hero-shop.jpg` and `hero-bundles.jpg`. Other pages keep the plain forest hero.
+pages use `hero-shop.jpg` and `hero-bundles.jpg`. Other pages keep the plain forest hero. `/collect` uses `hero-collect.jpg`, cropped from the supplied banner so the on-page headline is not doubled by the title baked into the artwork.
 
 Gold headline text (`text-gold-metal`) pads its own paint box so italic descenders and swashes are never clipped; use that
 utility, not a hand-rolled `background-clip: text`, for any new gradient text.

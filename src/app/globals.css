@@ -507,3 +507,9 @@
     flex: none;
   }
 }
+
+@media (max-width: 767px) {
+  body[data-basket-bar] .site-footer {
+    padding-bottom: 5.25rem;
+  }
+}

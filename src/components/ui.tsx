@@ -296,7 +296,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-forest text-cream">
+    <section className={cx("on-dark relative isolate overflow-hidden bg-forest text-cream", image && "flex items-center md:min-h-[30rem] xl:min-h-[34rem]")}>
       {image && (
         <>
           <div className={cx("absolute inset-y-0 right-0 -z-10 w-full", image.side === "right" && "md:w-[72%] md:[-webkit-mask-image:linear-gradient(90deg,transparent_0,#000_32%)] md:[mask-image:linear-gradient(90deg,transparent_0,#000_32%)]")}>
@@ -306,7 +306,7 @@ export function PageHero({
         </>
       )}
       <div className={cx("grain absolute inset-0", image ? "opacity-30" : "opacity-60")} aria-hidden="true" />
-      <div className={cx("container-x relative py-14 md:py-20", image && "[text-shadow:0_2px_20px_rgba(8,20,13,0.75)]")}>
+      <div className={cx("container-x relative w-full py-14 md:py-20", image && "[text-shadow:0_2px_20px_rgba(8,20,13,0.75)]")}>
         {crumbs && <Breadcrumbs items={crumbs} tone="light" />}
         {eyebrow && (
           <Eyebrow tone="light" className="mt-8">

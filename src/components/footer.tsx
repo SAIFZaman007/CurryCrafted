@@ -147,9 +147,9 @@ export function Footer() {
   }
 
   return (
-    <footer className="on-dark relative overflow-hidden bg-forest pb-24 text-cream md:pb-0">
+    <footer className="site-footer on-dark relative overflow-hidden bg-forest text-cream">
       <div className="grain absolute inset-0 opacity-50" aria-hidden="true" />
-      <div className="container-x relative py-16 md:py-20">
+      <div className="container-x relative pb-8 pt-16 md:pb-10 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link href="/" aria-label="Curry Crafted home" className="inline-block">
@@ -207,9 +207,6 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <p className="mt-6 rounded-xl border border-cream/10 bg-cream/5 px-4 py-3 text-[0.72rem] leading-relaxed text-cream/60">
-          Preview build: menu items, prices, food information, delivery coverage, charges, time slots and reward rates shown on this site are placeholders and will be replaced with confirmed Curry Crafted data before launch.
-        </p>
       </div>
     </footer>
   );

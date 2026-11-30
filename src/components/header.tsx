@@ -12,6 +12,7 @@ import { Icon, Logo, RangeBadge, btn, cx } from "./ui";
 const NAV = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop", menu: true },
+  { href: "/collect", label: "Collect" },
   { href: "/chilled", label: "Chilled" },
   { href: "/frozen", label: "Frozen" },
   { href: "/bundles", label: "Meal Bundles" },
@@ -157,7 +158,7 @@ function MobileNav({ onClose, pathname }: { onClose: () => void; pathname: strin
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (
                 <li key={item.href} className="fade-up border-b border-cream/10" style={{ ["--i" as string]: i * 0.4 - 2 }}>
-                  <Link href={item.href} onClick={onClose} aria-current={active ? "page" : undefined} className={cx("display flex items-center justify-between py-4 text-3xl", active ? "text-gold" : "text-cream")}>
+                  <Link href={item.href} onClick={onClose} aria-current={active ? "page" : undefined} className={cx("display flex items-center justify-between py-3 text-[1.6rem] leading-tight sm:py-4 sm:text-3xl", active ? "text-gold" : "text-cream")}>
                     {item.label}
                     <Icon name="arrow-right" className="h-5 w-5 opacity-60" />
                   </Link>
@@ -284,9 +285,9 @@ export function Header() {
             {NAV.map((item) => {
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               const linkClass = cx(
-                "relative flex h-11 items-center gap-1 rounded-btn px-4 text-[0.82rem] font-semibold tracking-wide transition-colors hover:text-gold",
+                "relative flex h-11 items-center gap-1 whitespace-nowrap rounded-btn px-2.5 text-[0.82rem] font-semibold tracking-wide transition-colors hover:text-gold xl:px-4",
                 active ? "text-gold" : "text-cream/90",
-                "after:absolute after:inset-x-4 after:bottom-1.5 after:h-px after:origin-left after:bg-gold after:transition-transform after:duration-500 after:ease-[var(--ease-expo)]",
+                "after:absolute after:inset-x-2.5 xl:after:inset-x-4 after:bottom-1.5 after:h-px after:origin-left after:bg-gold after:transition-transform after:duration-500 after:ease-[var(--ease-expo)]",
                 active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100",
               );
               if (!item.menu) {
@@ -395,7 +396,14 @@ export function MobileBasketBar() {
   const pathname = usePathname();
   const { count, quote, setDrawerOpen, hydrated, drawerOpen } = useStore();
   const hidden = ["/basket", "/checkout", "/products/", "/bundles", "/login", "/register"].some((p) => pathname.startsWith(p));
-  if (!hydrated || count === 0 || hidden || drawerOpen) return null;
+  const visible = hydrated && count > 0 && !hidden && !drawerOpen;
+  // Tell the footer to leave room for the fixed bar only while the bar is actually on screen.
+  useEffect(() => {
+    if (!visible) return;
+    document.body.setAttribute("data-basket-bar", "");
+    return () => document.body.removeAttribute("data-basket-bar");
+  }, [visible]);
+  if (!visible) return null;
   return (
     <div className="on-dark fixed inset-x-0 bottom-0 z-30 border-t border-gold/30 bg-forest p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
       <button type="button" onClick={() => setDrawerOpen(true)} className={btn("gold", "md", "w-full justify-between")}>
